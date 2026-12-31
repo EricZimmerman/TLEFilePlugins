@@ -55,7 +55,7 @@
   <property name="HorzScrollStep">0</property>
   <property name="ActiveFilterEnabled">true</property>
   <property name="ViewCaptionHeight">-1</property>
-  <property name="Columns" iskey="true" value="11">
+  <property name="Columns" iskey="true" value="12">
     <property name="Item1" isnull="true" iskey="true">
       <property name="Name">colLine</property>
       <property name="VisibleIndex">0</property>
@@ -141,6 +141,14 @@
       <property name="VisibleIndex">10</property>
       <property name="Visible">true</property>
       <property name="Width">300</property>
+      <property name="MinWidth">20</property>
+      <property name="MaxWidth">0</property>
+    </property>
+    <property name="Item12" isnull="true" iskey="true">
+      <property name="Name">colHivePath</property>
+      <property name="VisibleIndex">11</property>
+      <property name="Visible">true</property>
+      <property name="Width">250</property>
       <property name="MinWidth">20</property>
       <property name="MaxWidth">0</property>
     </property>

@@ -4392,13 +4392,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public long? FileSize { get; set; }
         [CsvColumn(Optional = true)] public string FileSource { get; set; }
         [CsvColumn(Optional = true)] public long? PageCount { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{ProductName} {BatchKeyPath} {ProductVersion} {BatchValueName} {FullPath} {LastOpened} {FileName} {FileSize} {FileSource} {PageCount}";
+            return $"{ProductName} {BatchKeyPath} {ProductVersion} {BatchValueName} {FullPath} {LastOpened} {FileName} {FileSize} {FileSource} {PageCount} {HivePath}";
         }
     }
 
@@ -4415,7 +4416,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "ProductName,BatchKeyPath,ProductVersion,BatchValueName,FullPath,LastOpened,FileName,FileSize,FileSource,PageCount"
+                "ProductName,BatchKeyPath,ProductVersion,BatchValueName,FullPath,LastOpened,FileName,FileSize,FileSource,PageCount",
+                "ProductName,BatchKeyPath,ProductVersion,BatchValueName,FullPath,LastOpened,FileName,FileSize,FileSource,PageCount,HivePath"
             };
         }
 
@@ -4441,13 +4443,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true)] public string UserChoice { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Website} {BatchKeyPath} {UserChoice} {BatchValueName}";
+            return $"{Website} {BatchKeyPath} {UserChoice} {BatchValueName} {HivePath}";
         }
     }
 
@@ -4464,7 +4467,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Website,BatchKeyPath,UserChoice,BatchValueName"
+                "Website,BatchKeyPath,UserChoice,BatchValueName",
+                "Website,BatchKeyPath,UserChoice,BatchValueName,HivePath"
             };
         }
 
@@ -4493,13 +4497,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? ModifiedTime { get; set; }
         [CsvColumn(Optional = true)] public string Executed { get; set; }
         [CsvColumn(Optional = true)] public bool? FromSlack { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{CacheEntryPosition} {BatchKeyPath} {ProgramName} {BatchValueName} {ModifiedTime} {Executed} {FromSlack}";
+            return $"{CacheEntryPosition} {BatchKeyPath} {ProgramName} {BatchValueName} {ModifiedTime} {Executed} {FromSlack} {HivePath}";
         }
     }
 
@@ -4516,7 +4521,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "CacheEntryPosition,BatchKeyPath,ProgramName,BatchValueName,ModifiedTime,Executed,FromSlack"
+                "CacheEntryPosition,BatchKeyPath,ProgramName,BatchValueName,ModifiedTime,Executed,FromSlack",
+                "CacheEntryPosition,BatchKeyPath,ProgramName,BatchValueName,ModifiedTime,Executed,FromSlack,HivePath"
             };
         }
 
@@ -4542,13 +4548,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true)] public string ValueName { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Executable} {BatchKeyPath} {ValueName} {BatchValueName}";
+            return $"{Executable} {BatchKeyPath} {ValueName} {BatchValueName} {HivePath}";
         }
     }
 
@@ -4565,7 +4572,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Executable,BatchKeyPath,ValueName,BatchValueName"
+                "Executable,BatchKeyPath,ValueName,BatchValueName",
+                "Executable,BatchKeyPath,ValueName,BatchValueName,HivePath"
             };
         }
 
@@ -4590,13 +4598,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Path { get; set; }
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Path} {BatchKeyPath} {BatchValueName}";
+            return $"{Path} {BatchKeyPath} {BatchValueName} {HivePath}";
         }
     }
 
@@ -4613,7 +4622,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Path,BatchKeyPath,BatchValueName"
+                "Path,BatchKeyPath,BatchValueName",
+                "Path,BatchKeyPath,BatchValueName,HivePath"
             };
         }
 
@@ -4641,13 +4651,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public string Path1 { get; set; }
         [CsvColumn(Optional = true)] public string Path2 { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {FileName} {BatchValueName} {Path1} {Path2}";
+            return $"{Timestamp} {BatchKeyPath} {FileName} {BatchValueName} {Path1} {Path2} {HivePath}";
         }
     }
 
@@ -4664,7 +4675,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,FileName,BatchValueName,Path1,Path2"
+                "Timestamp,BatchKeyPath,FileName,BatchValueName,Path1,Path2",
+                "Timestamp,BatchKeyPath,FileName,BatchValueName,Path1,Path2,HivePath"
             };
         }
 
@@ -4693,13 +4705,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Value { get; set; }
         [CsvColumn(Optional = true)] public string Notes { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? UTCTimestamp { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{ValueName} {BatchKeyPath} {ValueType} {BatchValueName} {Value} {Notes} {UTCTimestamp}";
+            return $"{ValueName} {BatchKeyPath} {ValueType} {BatchValueName} {Value} {Notes} {UTCTimestamp} {HivePath}";
         }
     }
 
@@ -4716,7 +4729,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "ValueName,BatchKeyPath,ValueType,BatchValueName,Value,Notes,UTCTimestamp"
+                "ValueName,BatchKeyPath,ValueType,BatchValueName,Value,Notes,UTCTimestamp",
+                "ValueName,BatchKeyPath,ValueType,BatchValueName,Value,Notes,UTCTimestamp,HivePath"
             };
         }
 
@@ -4742,13 +4756,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true)] public string PropertyValue { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{PropertyName} {BatchKeyPath} {PropertyValue} {BatchValueName}";
+            return $"{PropertyName} {BatchKeyPath} {PropertyValue} {BatchValueName} {HivePath}";
         }
     }
 
@@ -4765,7 +4780,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "PropertyName,BatchKeyPath,PropertyValue,BatchValueName"
+                "PropertyName,BatchKeyPath,PropertyValue,BatchValueName",
+                "PropertyName,BatchKeyPath,PropertyValue,BatchValueName,HivePath"
             };
         }
 
@@ -4791,13 +4807,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? ExecutionTime { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Program} {BatchKeyPath} {ExecutionTime} {BatchValueName}";
+            return $"{Program} {BatchKeyPath} {ExecutionTime} {BatchValueName} {HivePath}";
         }
     }
 
@@ -4814,7 +4831,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Program,BatchKeyPath,ExecutionTime,BatchValueName"
+                "Program,BatchKeyPath,ExecutionTime,BatchValueName",
+                "Program,BatchKeyPath,ExecutionTime,BatchValueName,HivePath"
             };
         }
 
@@ -4841,13 +4859,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Address { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastSeen { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Name} {BatchKeyPath} {Address} {BatchValueName} {LastSeen}";
+            return $"{Name} {BatchKeyPath} {Address} {BatchValueName} {LastSeen} {HivePath}";
         }
     }
 
@@ -4864,7 +4883,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Name,BatchKeyPath,Address,BatchValueName,LastSeen"
+                "Name,BatchKeyPath,Address,BatchValueName,LastSeen",
+                "Name,BatchKeyPath,Address,BatchValueName,LastSeen,HivePath"
             };
         }
 
@@ -4891,13 +4911,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public long? MRUPosition { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? OpenedOn { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Executable} {BatchKeyPath} {MRUPosition} {BatchValueName} {OpenedOn}";
+            return $"{Executable} {BatchKeyPath} {MRUPosition} {BatchValueName} {OpenedOn} {HivePath}";
         }
     }
 
@@ -4914,7 +4935,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Executable,BatchKeyPath,MRUPosition,BatchValueName,OpenedOn"
+                "Executable,BatchKeyPath,MRUPosition,BatchValueName,OpenedOn",
+                "Executable,BatchKeyPath,MRUPosition,BatchValueName,OpenedOn,HivePath"
             };
         }
 
@@ -4947,13 +4969,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string DefaultGateway { get; set; }
         [CsvColumn(Optional = true)] public string Interface { get; set; }
         [CsvColumn(Optional = true)] public string InterfaceSubkey { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{NetworkHint} {BatchKeyPath} {DHCPAddress} {BatchValueName} {DHCPServer} {DHCPDomain} {LeaseObtained} {LeaseExpires} {DefaultGateway} {Interface} {InterfaceSubkey}";
+            return $"{NetworkHint} {BatchKeyPath} {DHCPAddress} {BatchValueName} {DHCPServer} {DHCPDomain} {LeaseObtained} {LeaseExpires} {DefaultGateway} {Interface} {InterfaceSubkey} {HivePath}";
         }
     }
 
@@ -4970,7 +4993,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "NetworkHint,BatchKeyPath,DHCPAddress,BatchValueName,DHCPServer,DHCPDomain,LeaseObtained,LeaseExpires,DefaultGateway,Interface,InterfaceSubkey"
+                "NetworkHint,BatchKeyPath,DHCPAddress,BatchValueName,DHCPServer,DHCPDomain,LeaseObtained,LeaseExpires,DefaultGateway,Interface,InterfaceSubkey",
+                "NetworkHint,BatchKeyPath,DHCPAddress,BatchValueName,DHCPServer,DHCPDomain,LeaseObtained,LeaseExpires,DefaultGateway,Interface,InterfaceSubkey,HivePath"
             };
         }
 
@@ -4999,13 +5023,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Type { get; set; }
         [CsvColumn(Optional = true)] public string Name { get; set; }
         [CsvColumn(Optional = true)] public string SerialNumber { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {GuidFolder} {BatchValueName} {Type} {Name} {SerialNumber}";
+            return $"{Timestamp} {BatchKeyPath} {GuidFolder} {BatchValueName} {Type} {Name} {SerialNumber} {HivePath}";
         }
     }
 
@@ -5022,7 +5047,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,GuidFolder,BatchValueName,Type,Name,SerialNumber"
+                "Timestamp,BatchKeyPath,GuidFolder,BatchValueName,Type,Name,SerialNumber",
+                "Timestamp,BatchKeyPath,GuidFolder,BatchValueName,Type,Name,SerialNumber,HivePath"
             };
         }
 
@@ -5050,13 +5076,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastWriteTime { get; set; }
         [CsvColumn(Optional = true)] public bool? PersistenceDetection { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{ValueName} {BatchKeyPath} {ValueData} {BatchValueName} {LastWriteTime} {PersistenceDetection}";
+            return $"{ValueName} {BatchKeyPath} {ValueData} {BatchValueName} {LastWriteTime} {PersistenceDetection} {HivePath}";
         }
     }
 
@@ -5073,7 +5100,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "ValueName,BatchKeyPath,ValueData,BatchValueName,LastWriteTime,PersistenceDetection"
+                "ValueName,BatchKeyPath,ValueData,BatchValueName,LastWriteTime,PersistenceDetection",
+                "ValueName,BatchKeyPath,ValueData,BatchValueName,LastWriteTime,PersistenceDetection,HivePath"
             };
         }
 
@@ -5102,13 +5130,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Provider { get; set; }
         [CsvColumn(Optional = true)] public string Enabled { get; set; }
         [CsvColumn(Optional = true)] public string EnabledProperty { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{LastWriteTimestamp} {BatchKeyPath} {Guid} {BatchValueName} {Provider} {Enabled} {EnabledProperty}";
+            return $"{LastWriteTimestamp} {BatchKeyPath} {Guid} {BatchValueName} {Provider} {Enabled} {EnabledProperty} {HivePath}";
         }
     }
 
@@ -5125,7 +5154,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "LastWriteTimestamp,BatchKeyPath,Guid,BatchValueName,Provider,Enabled,EnabledProperty"
+                "LastWriteTimestamp,BatchKeyPath,Guid,BatchValueName,Provider,Enabled,EnabledProperty",
+                "LastWriteTimestamp,BatchKeyPath,Guid,BatchValueName,Provider,Enabled,EnabledProperty,HivePath"
             };
         }
 
@@ -5152,13 +5182,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string ValueName { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public string Count { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{KeyPath} {BatchKeyPath} {ValueName} {BatchValueName} {Count}";
+            return $"{KeyPath} {BatchKeyPath} {ValueName} {BatchValueName} {Count} {HivePath}";
         }
     }
 
@@ -5175,7 +5206,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "KeyPath,BatchKeyPath,ValueName,BatchValueName,Count"
+                "KeyPath,BatchKeyPath,ValueName,BatchValueName,Count",
+                "KeyPath,BatchKeyPath,ValueName,BatchValueName,Count,HivePath"
             };
         }
 
@@ -5203,13 +5235,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public string OpensWithProgramIDs { get; set; }
         [CsvColumn(Optional = true)] public string UserChoice { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Extension} {BatchKeyPath} {OpensWithExecutables} {BatchValueName} {OpensWithProgramIDs} {UserChoice}";
+            return $"{Extension} {BatchKeyPath} {OpensWithExecutables} {BatchValueName} {OpensWithProgramIDs} {UserChoice} {HivePath}";
         }
     }
 
@@ -5226,7 +5259,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Extension,BatchKeyPath,OpensWithExecutables,BatchValueName,OpensWithProgramIDs,UserChoice"
+                "Extension,BatchKeyPath,OpensWithExecutables,BatchValueName,OpensWithProgramIDs,UserChoice",
+                "Extension,BatchKeyPath,OpensWithExecutables,BatchValueName,OpensWithProgramIDs,UserChoice,HivePath"
             };
         }
 
@@ -5259,13 +5293,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Name { get; set; }
         [CsvColumn(Optional = true)] public string Desc { get; set; }
         [CsvColumn(Optional = true)] public string App { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Action} {BatchKeyPath} {Active} {BatchValueName} {Dir} {Protocol} {LPort} {RPort} {Name} {Desc} {App}";
+            return $"{Action} {BatchKeyPath} {Active} {BatchValueName} {Dir} {Protocol} {LPort} {RPort} {Name} {Desc} {App} {HivePath}";
         }
     }
 
@@ -5282,7 +5317,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Action,BatchKeyPath,Active,BatchValueName,Dir,Protocol,LPort,RPort,Name,Desc,App"
+                "Action,BatchKeyPath,Active,BatchValueName,Dir,Protocol,LPort,RPort,Name,Desc,App",
+                "Action,BatchKeyPath,Active,BatchValueName,Dir,Protocol,LPort,RPort,Name,Desc,App,HivePath"
             };
         }
 
@@ -5310,13 +5346,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public long? MRUPosition { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? OpenedOn { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Executable} {BatchKeyPath} {FolderName} {BatchValueName} {MRUPosition} {OpenedOn}";
+            return $"{Executable} {BatchKeyPath} {FolderName} {BatchValueName} {MRUPosition} {OpenedOn} {HivePath}";
         }
     }
 
@@ -5333,7 +5370,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Executable,BatchKeyPath,FolderName,BatchValueName,MRUPosition,OpenedOn"
+                "Executable,BatchKeyPath,FolderName,BatchValueName,MRUPosition,OpenedOn",
+                "Executable,BatchKeyPath,FolderName,BatchValueName,MRUPosition,OpenedOn,HivePath"
             };
         }
 
@@ -5358,13 +5396,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Name { get; set; }
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Name} {BatchKeyPath} {BatchValueName}";
+            return $"{Name} {BatchKeyPath} {BatchValueName} {HivePath}";
         }
     }
 
@@ -5381,7 +5420,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Name,BatchKeyPath,BatchValueName"
+                "Name,BatchKeyPath,BatchValueName",
+                "Name,BatchKeyPath,BatchValueName,HivePath"
             };
         }
 
@@ -5412,13 +5452,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Source { get; set; }
         [CsvColumn(Optional = true)] public string RootDirPath { get; set; }
         [CsvColumn(Optional = true)] public string UninstallString { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {Name} {BatchValueName} {Version} {Publisher} {Source} {RootDirPath} {UninstallString}";
+            return $"{Timestamp} {BatchKeyPath} {Name} {BatchValueName} {Version} {Publisher} {Source} {RootDirPath} {UninstallString} {HivePath}";
         }
     }
 
@@ -5435,7 +5476,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,Name,BatchValueName,Version,Publisher,Source,RootDirPath,UninstallString"
+                "Timestamp,BatchKeyPath,Name,BatchValueName,Version,Publisher,Source,RootDirPath,UninstallString",
+                "Timestamp,BatchKeyPath,Name,BatchValueName,Version,Publisher,Source,RootDirPath,UninstallString,HivePath"
             };
         }
 
@@ -5466,13 +5508,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Publisher { get; set; }
         [CsvColumn(Optional = true)] public string Version { get; set; }
         [CsvColumn(Optional = true)] public string SHA1 { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {Path} {BatchValueName} {Name} {ProductName} {Publisher} {Version} {SHA1}";
+            return $"{Timestamp} {BatchKeyPath} {Path} {BatchValueName} {Name} {ProductName} {Publisher} {Version} {SHA1} {HivePath}";
         }
     }
 
@@ -5489,7 +5532,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,Path,BatchValueName,Name,ProductName,Publisher,Version,SHA1"
+                "Timestamp,BatchKeyPath,Path,BatchValueName,Name,ProductName,Publisher,Version,SHA1",
+                "Timestamp,BatchKeyPath,Path,BatchValueName,Name,ProductName,Publisher,Version,SHA1,HivePath"
             };
         }
 
@@ -5515,13 +5559,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true)] public string Path { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {Path} {BatchValueName}";
+            return $"{Timestamp} {BatchKeyPath} {Path} {BatchValueName} {HivePath}";
         }
     }
 
@@ -5538,7 +5583,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,Path,BatchValueName"
+                "Timestamp,BatchKeyPath,Path,BatchValueName",
+                "Timestamp,BatchKeyPath,Path,BatchValueName,HivePath"
             };
         }
 
@@ -5569,13 +5615,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Manufacturer { get; set; }
         [CsvColumn(Optional = true)] public string PrimaryCategory { get; set; }
         [CsvColumn(Optional = true)] public string ModelID { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {ModelName} {BatchValueName} {FriendlyName} {ModelNumber} {Manufacturer} {PrimaryCategory} {ModelID}";
+            return $"{Timestamp} {BatchKeyPath} {ModelName} {BatchValueName} {FriendlyName} {ModelNumber} {Manufacturer} {PrimaryCategory} {ModelID} {HivePath}";
         }
     }
 
@@ -5592,7 +5639,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,ModelName,BatchValueName,FriendlyName,ModelNumber,Manufacturer,PrimaryCategory,ModelID"
+                "Timestamp,BatchKeyPath,ModelName,BatchValueName,FriendlyName,ModelNumber,Manufacturer,PrimaryCategory,ModelID",
+                "Timestamp,BatchKeyPath,ModelName,BatchValueName,FriendlyName,ModelNumber,Manufacturer,PrimaryCategory,ModelID,HivePath"
             };
         }
 
@@ -5623,13 +5671,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string InstallDate { get; set; }
         [CsvColumn(Optional = true)] public string ParentID { get; set; }
         [CsvColumn(Optional = true)] public string MatchingID { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {Model} {BatchValueName} {Manufacturer} {Description} {InstallDate} {ParentID} {MatchingID}";
+            return $"{Timestamp} {BatchKeyPath} {Model} {BatchValueName} {Manufacturer} {Description} {InstallDate} {ParentID} {MatchingID} {HivePath}";
         }
     }
 
@@ -5646,7 +5695,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,Model,BatchValueName,Manufacturer,Description,InstallDate,ParentID,MatchingID"
+                "Timestamp,BatchKeyPath,Model,BatchValueName,Manufacturer,Description,InstallDate,ParentID,MatchingID",
+                "Timestamp,BatchKeyPath,Model,BatchValueName,Manufacturer,Description,InstallDate,ParentID,MatchingID,HivePath"
             };
         }
 
@@ -5679,13 +5729,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string DriverVersion { get; set; }
         [CsvColumn(Optional = true)] public string Path { get; set; }
         [CsvColumn(Optional = true)] public string SHA1 { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {DriverLastWriteTime} {BatchValueName} {DriverCompany} {Product} {ProductVersion} {DriverName} {DriverVersion} {Path} {SHA1}";
+            return $"{Timestamp} {BatchKeyPath} {DriverLastWriteTime} {BatchValueName} {DriverCompany} {Product} {ProductVersion} {DriverName} {DriverVersion} {Path} {SHA1} {HivePath}";
         }
     }
 
@@ -5702,7 +5753,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,DriverLastWriteTime,BatchValueName,DriverCompany,Product,ProductVersion,DriverName,DriverVersion,Path,SHA1"
+                "Timestamp,BatchKeyPath,DriverLastWriteTime,BatchValueName,DriverCompany,Product,ProductVersion,DriverName,DriverVersion,Path,SHA1",
+                "Timestamp,BatchKeyPath,DriverLastWriteTime,BatchValueName,DriverCompany,Product,ProductVersion,DriverName,DriverVersion,Path,SHA1,HivePath"
             };
         }
 
@@ -5728,13 +5780,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? ExecutedOn { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{JumpListName} {BatchKeyPath} {ExecutedOn} {BatchValueName}";
+            return $"{JumpListName} {BatchKeyPath} {ExecutedOn} {BatchValueName} {HivePath}";
         }
     }
 
@@ -5751,7 +5804,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "JumpListName,BatchKeyPath,ExecutedOn,BatchValueName"
+                "JumpListName,BatchKeyPath,ExecutedOn,BatchValueName",
+                "JumpListName,BatchKeyPath,ExecutedOn,BatchValueName,HivePath"
             };
         }
 
@@ -5784,13 +5838,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string DNSSuffix { get; set; }
         [CsvColumn(Optional = true)] public string GatewayMacAddress { get; set; }
         [CsvColumn(Optional = true)] public string ProfileGUID { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{FirstNetwork} {BatchKeyPath} {NetworkName} {BatchValueName} {NameType} {FirstConnectLOCAL} {LastConnectedLOCAL} {Managed} {DNSSuffix} {GatewayMacAddress} {ProfileGUID}";
+            return $"{FirstNetwork} {BatchKeyPath} {NetworkName} {BatchValueName} {NameType} {FirstConnectLOCAL} {LastConnectedLOCAL} {Managed} {DNSSuffix} {GatewayMacAddress} {ProfileGUID} {HivePath}";
         }
     }
 
@@ -5807,7 +5862,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "FirstNetwork,BatchKeyPath,NetworkName,BatchValueName,NameType,FirstConnectLOCAL,LastConnectedLOCAL,Managed,DNSSuffix,GatewayMacAddress,ProfileGUID"
+                "FirstNetwork,BatchKeyPath,NetworkName,BatchValueName,NameType,FirstConnectLOCAL,LastConnectedLOCAL,Managed,DNSSuffix,GatewayMacAddress,ProfileGUID",
+                "FirstNetwork,BatchKeyPath,NetworkName,BatchValueName,NameType,FirstConnectLOCAL,LastConnectedLOCAL,Managed,DNSSuffix,GatewayMacAddress,ProfileGUID,HivePath"
             };
         }
 
@@ -5836,13 +5892,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Executable { get; set; }
         [CsvColumn(Optional = true)] public string Directory { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? OpenedOn { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{ValueName} {BatchKeyPath} {MruPosition} {BatchValueName} {Executable} {Directory} {OpenedOn}";
+            return $"{ValueName} {BatchKeyPath} {MruPosition} {BatchValueName} {Executable} {Directory} {OpenedOn} {HivePath}";
         }
     }
 
@@ -5859,7 +5916,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "ValueName,BatchKeyPath,MruPosition,BatchValueName,Executable,Directory,OpenedOn"
+                "ValueName,BatchKeyPath,MruPosition,BatchValueName,Executable,Directory,OpenedOn",
+                "ValueName,BatchKeyPath,MruPosition,BatchValueName,Executable,Directory,OpenedOn,HivePath"
             };
         }
 
@@ -5889,13 +5947,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string AbsolutePath { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? OpenedOn { get; set; }
         [CsvColumn(Optional = true)] public string Details { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{ValueName} {BatchKeyPath} {MruPosition} {BatchValueName} {Executable} {AbsolutePath} {OpenedOn} {Details}";
+            return $"{ValueName} {BatchKeyPath} {MruPosition} {BatchValueName} {Executable} {AbsolutePath} {OpenedOn} {Details} {HivePath}";
         }
     }
 
@@ -5912,7 +5971,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "ValueName,BatchKeyPath,MruPosition,BatchValueName,Executable,AbsolutePath,OpenedOn,Details"
+                "ValueName,BatchKeyPath,MruPosition,BatchValueName,Executable,AbsolutePath,OpenedOn,Details",
+                "ValueName,BatchKeyPath,MruPosition,BatchValueName,Executable,AbsolutePath,OpenedOn,Details,HivePath"
             };
         }
 
@@ -5938,13 +5998,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true)] public string Path { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Unknown} {BatchKeyPath} {Path} {BatchValueName}";
+            return $"{Unknown} {BatchKeyPath} {Path} {BatchValueName} {HivePath}";
         }
     }
 
@@ -5961,7 +6022,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Unknown,BatchKeyPath,Path,BatchValueName"
+                "Unknown,BatchKeyPath,Path,BatchValueName",
+                "Unknown,BatchKeyPath,Path,BatchValueName,HivePath"
             };
         }
 
@@ -5987,13 +6049,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true)] public string DeviceData { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{DeviceName} {BatchKeyPath} {DeviceData} {BatchValueName}";
+            return $"{DeviceName} {BatchKeyPath} {DeviceData} {BatchValueName} {HivePath}";
         }
     }
 
@@ -6010,7 +6073,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "DeviceName,BatchKeyPath,DeviceData,BatchValueName"
+                "DeviceName,BatchKeyPath,DeviceData,BatchValueName",
+                "DeviceName,BatchKeyPath,DeviceData,BatchValueName,HivePath"
             };
         }
 
@@ -6040,13 +6104,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string DriverVersion { get; set; }
         [CsvColumn(Optional = true)] public string ProviderName { get; set; }
         [CsvColumn(Optional = true)] public string DeviceInstanceid { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {DriverDesc} {BatchValueName} {DriverDate} {DriverVersion} {ProviderName} {DeviceInstanceid}";
+            return $"{Timestamp} {BatchKeyPath} {DriverDesc} {BatchValueName} {DriverDate} {DriverVersion} {ProviderName} {DeviceInstanceid} {HivePath}";
         }
     }
 
@@ -6063,7 +6128,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,DriverDesc,BatchValueName,DriverDate,DriverVersion,ProviderName,DeviceInstanceid"
+                "Timestamp,BatchKeyPath,DriverDesc,BatchValueName,DriverDate,DriverVersion,ProviderName,DeviceInstanceid",
+                "Timestamp,BatchKeyPath,DriverDesc,BatchValueName,DriverDate,DriverVersion,ProviderName,DeviceInstanceid,HivePath"
             };
         }
 
@@ -6097,13 +6163,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LeaseObtainedTime { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LeaseTerminatesTime { get; set; }
         [CsvColumn(Optional = true)] public bool? EnabledDHCP { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{IPAddress} {BatchKeyPath} {SubnetMask} {BatchValueName} {DHCPSubnetMask} {DHCPServer} {DHCPNameServer} {DHCPIPAddress} {DHCPDefaultGateway} {LeaseObtainedTime} {LeaseTerminatesTime} {EnabledDHCP}";
+            return $"{IPAddress} {BatchKeyPath} {SubnetMask} {BatchValueName} {DHCPSubnetMask} {DHCPServer} {DHCPNameServer} {DHCPIPAddress} {DHCPDefaultGateway} {LeaseObtainedTime} {LeaseTerminatesTime} {EnabledDHCP} {HivePath}";
         }
     }
 
@@ -6120,7 +6187,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "IPAddress,BatchKeyPath,SubnetMask,BatchValueName,DHCPSubnetMask,DHCPServer,DHCPNameServer,DHCPIPAddress,DHCPDefaultGateway,LeaseObtainedTime,LeaseTerminatesTime,EnabledDHCP"
+                "IPAddress,BatchKeyPath,SubnetMask,BatchValueName,DHCPSubnetMask,DHCPServer,DHCPNameServer,DHCPIPAddress,DHCPDefaultGateway,LeaseObtainedTime,LeaseTerminatesTime,EnabledDHCP",
+                "IPAddress,BatchKeyPath,SubnetMask,BatchValueName,DHCPSubnetMask,DHCPServer,DHCPNameServer,DHCPIPAddress,DHCPDefaultGateway,LeaseObtainedTime,LeaseTerminatesTime,EnabledDHCP,HivePath"
             };
         }
 
@@ -6150,13 +6218,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Type { get; set; }
         [CsvColumn(Optional = true)] public string PermanentAddress { get; set; }
         [CsvColumn(Optional = true)] public string CurrentAddress { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{ProtocolList} {BatchKeyPath} {Alias} {BatchValueName} {Description} {Type} {PermanentAddress} {CurrentAddress}";
+            return $"{ProtocolList} {BatchKeyPath} {Alias} {BatchValueName} {Description} {Type} {PermanentAddress} {CurrentAddress} {HivePath}";
         }
     }
 
@@ -6173,7 +6242,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "ProtocolList,BatchKeyPath,Alias,BatchValueName,Description,Type,PermanentAddress,CurrentAddress"
+                "ProtocolList,BatchKeyPath,Alias,BatchValueName,Description,Type,PermanentAddress,CurrentAddress",
+                "ProtocolList,BatchKeyPath,Alias,BatchValueName,Description,Type,PermanentAddress,CurrentAddress,HivePath"
             };
         }
 
@@ -6201,13 +6271,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastClosed { get; set; }
         [CsvColumn(Optional = true)] public string FileName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{ValueName} {BatchKeyPath} {LastOpened} {BatchValueName} {LastClosed} {FileName}";
+            return $"{ValueName} {BatchKeyPath} {LastOpened} {BatchValueName} {LastClosed} {FileName} {HivePath}";
         }
     }
 
@@ -6224,7 +6295,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "ValueName,BatchKeyPath,LastOpened,BatchValueName,LastClosed,FileName"
+                "ValueName,BatchKeyPath,LastOpened,BatchValueName,LastClosed,FileName",
+                "ValueName,BatchKeyPath,LastOpened,BatchValueName,LastClosed,FileName,HivePath"
             };
         }
 
@@ -6253,13 +6325,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public long? MruPosition { get; set; }
         [CsvColumn(Optional = true)] public string Filename { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? OpenedOn { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Extension} {BatchKeyPath} {ValueName} {BatchValueName} {MruPosition} {Filename} {OpenedOn}";
+            return $"{Extension} {BatchKeyPath} {ValueName} {BatchValueName} {MruPosition} {Filename} {OpenedOn} {HivePath}";
         }
     }
 
@@ -6276,7 +6349,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Extension,BatchKeyPath,ValueName,BatchValueName,MruPosition,Filename,OpenedOn"
+                "Extension,BatchKeyPath,ValueName,BatchValueName,MruPosition,Filename,OpenedOn",
+                "Extension,BatchKeyPath,ValueName,BatchValueName,MruPosition,Filename,OpenedOn,HivePath"
             };
         }
 
@@ -6306,13 +6380,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string AbsolutePath { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? OpenedOn { get; set; }
         [CsvColumn(Optional = true)] public string Details { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Extension} {BatchKeyPath} {ValueName} {BatchValueName} {MruPosition} {AbsolutePath} {OpenedOn} {Details}";
+            return $"{Extension} {BatchKeyPath} {ValueName} {BatchValueName} {MruPosition} {AbsolutePath} {OpenedOn} {Details} {HivePath}";
         }
     }
 
@@ -6329,7 +6404,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Extension,BatchKeyPath,ValueName,BatchValueName,MruPosition,AbsolutePath,OpenedOn,Details"
+                "Extension,BatchKeyPath,ValueName,BatchValueName,MruPosition,AbsolutePath,OpenedOn,Details",
+                "Extension,BatchKeyPath,ValueName,BatchValueName,MruPosition,AbsolutePath,OpenedOn,Details,HivePath"
             };
         }
 
@@ -6362,13 +6438,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string InstallLocation { get; set; }
         [CsvColumn(Optional = true)] public string InstallSource { get; set; }
         [CsvColumn(Optional = true)] public string Comments { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {DisplayName} {BatchValueName} {PackageName} {InstallDate} {Publisher} {Language} {InstallLocation} {InstallSource} {Comments}";
+            return $"{Timestamp} {BatchKeyPath} {DisplayName} {BatchValueName} {PackageName} {InstallDate} {Publisher} {Language} {InstallLocation} {InstallSource} {Comments} {HivePath}";
         }
     }
 
@@ -6385,7 +6462,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,DisplayName,BatchValueName,PackageName,InstallDate,Publisher,Language,InstallLocation,InstallSource,Comments"
+                "Timestamp,BatchKeyPath,DisplayName,BatchValueName,PackageName,InstallDate,Publisher,Language,InstallLocation,InstallSource,Comments",
+                "Timestamp,BatchKeyPath,DisplayName,BatchValueName,PackageName,InstallDate,Publisher,Language,InstallLocation,InstallSource,Comments,HivePath"
             };
         }
 
@@ -6414,13 +6492,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string ProfileImagePath { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastLogonTime { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastLogoffTime { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {KeyName} {BatchValueName} {ProfileImagePath} {LastLogonTime} {LastLogoffTime}";
+            return $"{Timestamp} {BatchKeyPath} {KeyName} {BatchValueName} {ProfileImagePath} {LastLogonTime} {LastLogoffTime} {HivePath}";
         }
     }
 
@@ -6437,7 +6516,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,KeyName,BatchValueName,ProfileImagePath,LastLogonTime,LastLogoffTime"
+                "Timestamp,BatchKeyPath,KeyName,BatchValueName,ProfileImagePath,LastLogonTime,LastLogoffTime",
+                "Timestamp,BatchKeyPath,KeyName,BatchValueName,ProfileImagePath,LastLogonTime,LastLogoffTime,HivePath"
             };
         }
 
@@ -6464,13 +6544,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Filename { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastDetectionTime { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{KeyName} {BatchKeyPath} {Filename} {BatchValueName} {LastDetectionTime}";
+            return $"{KeyName} {BatchKeyPath} {Filename} {BatchValueName} {LastDetectionTime} {HivePath}";
         }
     }
 
@@ -6487,7 +6568,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "KeyName,BatchKeyPath,Filename,BatchValueName,LastDetectionTime"
+                "KeyName,BatchKeyPath,Filename,BatchValueName,LastDetectionTime",
+                "KeyName,BatchKeyPath,Filename,BatchValueName,LastDetectionTime,HivePath"
             };
         }
 
@@ -6517,13 +6599,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastAccessed { get; set; }
         [CsvColumn(Optional = true)] public long? LaunchCount { get; set; }
         [CsvColumn(Optional = true)] public string RecentDocs { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{KeyName} {BatchKeyPath} {AppId} {BatchValueName} {AppPath} {LastAccessed} {LaunchCount} {RecentDocs}";
+            return $"{KeyName} {BatchKeyPath} {AppId} {BatchValueName} {AppPath} {LastAccessed} {LaunchCount} {RecentDocs} {HivePath}";
         }
     }
 
@@ -6540,7 +6623,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "KeyName,BatchKeyPath,AppId,BatchValueName,AppPath,LastAccessed,LaunchCount,RecentDocs"
+                "KeyName,BatchKeyPath,AppId,BatchValueName,AppPath,LastAccessed,LaunchCount,RecentDocs",
+                "KeyName,BatchKeyPath,AppId,BatchValueName,AppPath,LastAccessed,LaunchCount,RecentDocs,HivePath"
             };
         }
 
@@ -6571,13 +6655,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public long? MruPosition { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? OpenedOn { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? ExtensionLastOpened { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Extension} {BatchKeyPath} {ValueName} {BatchValueName} {TargetName} {LnkName} {MruPosition} {OpenedOn} {ExtensionLastOpened}";
+            return $"{Extension} {BatchKeyPath} {ValueName} {BatchValueName} {TargetName} {LnkName} {MruPosition} {OpenedOn} {ExtensionLastOpened} {HivePath}";
         }
     }
 
@@ -6594,7 +6679,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Extension,BatchKeyPath,ValueName,BatchValueName,TargetName,LnkName,MruPosition,OpenedOn,ExtensionLastOpened"
+                "Extension,BatchKeyPath,ValueName,BatchValueName,TargetName,LnkName,MruPosition,OpenedOn,ExtensionLastOpened",
+                "Extension,BatchKeyPath,ValueName,BatchValueName,TargetName,LnkName,MruPosition,OpenedOn,ExtensionLastOpened,HivePath"
             };
         }
 
@@ -6622,13 +6708,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public string Executable { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? OpenedOn { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{ValueName} {BatchKeyPath} {MruPosition} {BatchValueName} {Executable} {OpenedOn}";
+            return $"{ValueName} {BatchKeyPath} {MruPosition} {BatchValueName} {Executable} {OpenedOn} {HivePath}";
         }
     }
 
@@ -6645,7 +6732,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "ValueName,BatchKeyPath,MruPosition,BatchValueName,Executable,OpenedOn"
+                "ValueName,BatchKeyPath,MruPosition,BatchValueName,Executable,OpenedOn",
+                "ValueName,BatchKeyPath,MruPosition,BatchValueName,Executable,OpenedOn,HivePath"
             };
         }
 
@@ -6672,13 +6760,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Comment { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public string Users { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{GroupName} {BatchKeyPath} {Comment} {BatchValueName} {Users}";
+            return $"{GroupName} {BatchKeyPath} {Comment} {BatchValueName} {Users} {HivePath}";
         }
     }
 
@@ -6695,7 +6784,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "GroupName,BatchKeyPath,Comment,BatchValueName,Users"
+                "GroupName,BatchKeyPath,Comment,BatchValueName,Users",
+                "GroupName,BatchKeyPath,Comment,BatchValueName,Users,HivePath"
             };
         }
 
@@ -6730,13 +6820,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? FirstInstalled { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastConnected { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastRemoved { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {Manufacturer} {BatchValueName} {Title} {SerialNumber} {DeviceName} {DiskId} {InitialTimestamp} {Installed} {FirstInstalled} {LastConnected} {LastRemoved}";
+            return $"{Timestamp} {BatchKeyPath} {Manufacturer} {BatchValueName} {Title} {SerialNumber} {DeviceName} {DiskId} {InitialTimestamp} {Installed} {FirstInstalled} {LastConnected} {LastRemoved} {HivePath}";
         }
     }
 
@@ -6753,7 +6844,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,Manufacturer,BatchValueName,Title,SerialNumber,DeviceName,DiskId,InitialTimestamp,Installed,FirstInstalled,LastConnected,LastRemoved"
+                "Timestamp,BatchKeyPath,Manufacturer,BatchValueName,Title,SerialNumber,DeviceName,DiskId,InitialTimestamp,Installed,FirstInstalled,LastConnected,LastRemoved",
+                "Timestamp,BatchKeyPath,Manufacturer,BatchValueName,Title,SerialNumber,DeviceName,DiskId,InitialTimestamp,Installed,FirstInstalled,LastConnected,LastRemoved,HivePath"
             };
         }
 
@@ -6786,13 +6878,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? FirstInstalled { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastConnected { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastRemoved { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Type} {BatchKeyPath} {KeyName} {BatchValueName} {Service} {DeviceDesc} {FriendlyName} {Installed} {FirstInstalled} {LastConnected} {LastRemoved}";
+            return $"{Type} {BatchKeyPath} {KeyName} {BatchValueName} {Service} {DeviceDesc} {FriendlyName} {Installed} {FirstInstalled} {LastConnected} {LastRemoved} {HivePath}";
         }
     }
 
@@ -6809,7 +6902,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Type,BatchKeyPath,KeyName,BatchValueName,Service,DeviceDesc,FriendlyName,Installed,FirstInstalled,LastConnected,LastRemoved"
+                "Type,BatchKeyPath,KeyName,BatchValueName,Service,DeviceDesc,FriendlyName,Installed,FirstInstalled,LastConnected,LastRemoved",
+                "Type,BatchKeyPath,KeyName,BatchValueName,Service,DeviceDesc,FriendlyName,Installed,FirstInstalled,LastConnected,LastRemoved,HivePath"
             };
         }
 
@@ -6844,13 +6938,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string ImagePath { get; set; }
         [CsvColumn(Optional = true)] public string ServiceDLL { get; set; }
         [CsvColumn(Optional = true)] public string RequiredPrivileges { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Name} {BatchKeyPath} {Description} {BatchValueName} {DisplayName} {StartMode} {ServiceType} {NameKeyLastWrite} {ParametersKeyLastWrite} {Group} {ImagePath} {ServiceDLL} {RequiredPrivileges}";
+            return $"{Name} {BatchKeyPath} {Description} {BatchValueName} {DisplayName} {StartMode} {ServiceType} {NameKeyLastWrite} {ParametersKeyLastWrite} {Group} {ImagePath} {ServiceDLL} {RequiredPrivileges} {HivePath}";
         }
     }
 
@@ -6867,7 +6962,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Name,BatchKeyPath,Description,BatchValueName,DisplayName,StartMode,ServiceType,NameKeyLastWrite,ParametersKeyLastWrite,Group,ImagePath,ServiceDLL,RequiredPrivileges"
+                "Name,BatchKeyPath,Description,BatchValueName,DisplayName,StartMode,ServiceType,NameKeyLastWrite,ParametersKeyLastWrite,Group,ImagePath,ServiceDLL,RequiredPrivileges",
+                "Name,BatchKeyPath,Description,BatchValueName,DisplayName,StartMode,ServiceType,NameKeyLastWrite,ParametersKeyLastWrite,Group,ImagePath,ServiceDLL,RequiredPrivileges,HivePath"
             };
         }
 
@@ -6892,13 +6988,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string ArchiveName { get; set; }
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{ArchiveName} {BatchKeyPath} {BatchValueName}";
+            return $"{ArchiveName} {BatchKeyPath} {BatchValueName} {HivePath}";
         }
     }
 
@@ -6915,7 +7012,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "ArchiveName,BatchKeyPath,BatchValueName"
+                "ArchiveName,BatchKeyPath,BatchValueName",
+                "ArchiveName,BatchKeyPath,BatchValueName,HivePath"
             };
         }
 
@@ -6940,13 +7038,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string CopyPath { get; set; }
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{CopyPath} {BatchKeyPath} {BatchValueName}";
+            return $"{CopyPath} {BatchKeyPath} {BatchValueName} {HivePath}";
         }
     }
 
@@ -6963,7 +7062,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "CopyPath,BatchKeyPath,BatchValueName"
+                "CopyPath,BatchKeyPath,BatchValueName",
+                "CopyPath,BatchKeyPath,BatchValueName,HivePath"
             };
         }
 
@@ -6988,13 +7088,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string FolderPath { get; set; }
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{FolderPath} {BatchKeyPath} {BatchValueName}";
+            return $"{FolderPath} {BatchKeyPath} {BatchValueName} {HivePath}";
         }
     }
 
@@ -7011,7 +7112,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "FolderPath,BatchKeyPath,BatchValueName"
+                "FolderPath,BatchKeyPath,BatchValueName",
+                "FolderPath,BatchKeyPath,BatchValueName,HivePath"
             };
         }
 
@@ -7036,13 +7138,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string ExtractionPath { get; set; }
         [CsvColumn(Optional = true)] public string BatchKeyPath { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{ExtractionPath} {BatchKeyPath} {BatchValueName}";
+            return $"{ExtractionPath} {BatchKeyPath} {BatchValueName} {HivePath}";
         }
     }
 
@@ -7059,7 +7162,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "ExtractionPath,BatchKeyPath,BatchValueName"
+                "ExtractionPath,BatchKeyPath,BatchValueName",
+                "ExtractionPath,BatchKeyPath,BatchValueName,HivePath"
             };
         }
 
@@ -7093,13 +7197,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Sha1 { get; set; }
         [CsvColumn(Optional = true)] public string AeProgramId { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastWriteTime { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{KeyPath} {BatchKeyPath} {ObjectId} {BatchValueName} {ObjectLru} {Usn} {UsnJournalId} {MftEntryNumber} {MftSequenceNumber} {Sha1} {AeProgramId} {LastWriteTime}";
+            return $"{KeyPath} {BatchKeyPath} {ObjectId} {BatchValueName} {ObjectLru} {Usn} {UsnJournalId} {MftEntryNumber} {MftSequenceNumber} {Sha1} {AeProgramId} {LastWriteTime} {HivePath}";
         }
     }
 
@@ -7116,7 +7221,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "KeyPath,BatchKeyPath,ObjectId,BatchValueName,ObjectLru,Usn,UsnJournalId,MftEntryNumber,MftSequenceNumber,Sha1,AeProgramId,LastWriteTime"
+                "KeyPath,BatchKeyPath,ObjectId,BatchValueName,ObjectLru,Usn,UsnJournalId,MftEntryNumber,MftSequenceNumber,Sha1,AeProgramId,LastWriteTime",
+                "KeyPath,BatchKeyPath,ObjectId,BatchValueName,ObjectLru,Usn,UsnJournalId,MftEntryNumber,MftSequenceNumber,Sha1,AeProgramId,LastWriteTime,HivePath"
             };
         }
 
@@ -7154,13 +7260,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Arguments { get; set; }
         [CsvColumn(Optional = true)] public string SecurityDescriptor { get; set; }
         [CsvColumn(Optional = true)] public string Author { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Version} {BatchKeyPath} {KeyName} {BatchValueName} {Path} {CreatedOn} {LastStart} {LastStop} {TaskState} {LastActionResult} {Source} {Description} {Command} {Arguments} {SecurityDescriptor} {Author}";
+            return $"{Version} {BatchKeyPath} {KeyName} {BatchValueName} {Path} {CreatedOn} {LastStart} {LastStop} {TaskState} {LastActionResult} {Source} {Description} {Command} {Arguments} {SecurityDescriptor} {Author} {HivePath}";
         }
     }
 
@@ -7177,7 +7284,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Version,BatchKeyPath,KeyName,BatchValueName,Path,CreatedOn,LastStart,LastStop,TaskState,LastActionResult,Source,Description,Command,Arguments,SecurityDescriptor,Author"
+                "Version,BatchKeyPath,KeyName,BatchValueName,Path,CreatedOn,LastStart,LastStop,TaskState,LastActionResult,Source,Description,Command,Arguments,SecurityDescriptor,Author",
+                "Version,BatchKeyPath,KeyName,BatchValueName,Path,CreatedOn,LastStart,LastStop,TaskState,LastActionResult,Source,Description,Command,Arguments,SecurityDescriptor,Author,HivePath"
             };
         }
 
@@ -7206,13 +7314,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string ExeName { get; set; }
         [CsvColumn(Optional = true)] public string WindowTitle { get; set; }
         [CsvColumn(Optional = true)] public string Other { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Position} {BatchKeyPath} {FullPath} {BatchValueName} {ExeName} {WindowTitle} {Other}";
+            return $"{Position} {BatchKeyPath} {FullPath} {BatchValueName} {ExeName} {WindowTitle} {Other} {HivePath}";
         }
     }
 
@@ -7229,7 +7338,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Position,BatchKeyPath,FullPath,BatchValueName,ExeName,WindowTitle,Other"
+                "Position,BatchKeyPath,FullPath,BatchValueName,ExeName,WindowTitle,Other",
+                "Position,BatchKeyPath,FullPath,BatchValueName,ExeName,WindowTitle,Other,HivePath"
             };
         }
 
@@ -7256,13 +7366,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Executable { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public string PinType { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{LnkName} {BatchKeyPath} {Executable} {BatchValueName} {PinType}";
+            return $"{LnkName} {BatchKeyPath} {Executable} {BatchValueName} {PinType} {HivePath}";
         }
     }
 
@@ -7279,7 +7390,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "LnkName,BatchKeyPath,Executable,BatchValueName,PinType"
+                "LnkName,BatchKeyPath,Executable,BatchValueName,PinType",
+                "LnkName,BatchKeyPath,Executable,BatchValueName,PinType,HivePath"
             };
         }
 
@@ -7307,13 +7419,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public long? MRUPosition { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastModified { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{HostName} {BatchKeyPath} {Username} {BatchValueName} {MRUPosition} {LastModified}";
+            return $"{HostName} {BatchKeyPath} {Username} {BatchValueName} {MRUPosition} {LastModified} {HivePath}";
         }
     }
 
@@ -7330,7 +7443,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "HostName,BatchKeyPath,Username,BatchValueName,MRUPosition,LastModified"
+                "HostName,BatchKeyPath,Username,BatchValueName,MRUPosition,LastModified",
+                "HostName,BatchKeyPath,Username,BatchValueName,MRUPosition,LastModified,HivePath"
             };
         }
 
@@ -7357,13 +7471,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string ValueData { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public string ValueDataRaw { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{ValueName} {BatchKeyPath} {ValueData} {BatchValueName} {ValueDataRaw}";
+            return $"{ValueName} {BatchKeyPath} {ValueData} {BatchValueName} {ValueDataRaw} {HivePath}";
         }
     }
 
@@ -7380,7 +7495,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "ValueName,BatchKeyPath,ValueData,BatchValueName,ValueDataRaw"
+                "ValueName,BatchKeyPath,ValueData,BatchValueName,ValueDataRaw",
+                "ValueName,BatchKeyPath,ValueData,BatchValueName,ValueDataRaw,HivePath"
             };
         }
 
@@ -7408,13 +7524,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public string FileName { get; set; }
         [CsvColumn(Optional = true)] public string Username { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{EventType} {BatchKeyPath} {Timestamp} {BatchValueName} {FileName} {Username}";
+            return $"{EventType} {BatchKeyPath} {Timestamp} {BatchValueName} {FileName} {Username} {HivePath}";
         }
     }
 
@@ -7431,7 +7548,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "EventType,BatchKeyPath,Timestamp,BatchValueName,FileName,Username"
+                "EventType,BatchKeyPath,Timestamp,BatchValueName,FileName,Username",
+                "EventType,BatchKeyPath,Timestamp,BatchValueName,FileName,Username,HivePath"
             };
         }
 
@@ -7458,13 +7576,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string Url { get; set; }
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public string Slack { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {Url} {BatchValueName} {Slack}";
+            return $"{Timestamp} {BatchKeyPath} {Url} {BatchValueName} {Slack} {HivePath}";
         }
     }
 
@@ -7481,7 +7600,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,Url,BatchValueName,Slack"
+                "Timestamp,BatchKeyPath,Url,BatchValueName,Slack",
+                "Timestamp,BatchKeyPath,Url,BatchValueName,Slack,HivePath"
             };
         }
 
@@ -7517,13 +7637,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? FirstInstalled { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastConnected { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastRemoved { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{KeyName} {BatchKeyPath} {SerialNumber} {BatchValueName} {ParentidPrefix} {Service} {DeviceDesc} {FriendlyName} {DeviceName} {LocationInformation} {Installed} {FirstInstalled} {LastConnected} {LastRemoved}";
+            return $"{KeyName} {BatchKeyPath} {SerialNumber} {BatchValueName} {ParentidPrefix} {Service} {DeviceDesc} {FriendlyName} {DeviceName} {LocationInformation} {Installed} {FirstInstalled} {LastConnected} {LastRemoved} {HivePath}";
         }
     }
 
@@ -7540,7 +7661,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "KeyName,BatchKeyPath,SerialNumber,BatchValueName,ParentidPrefix,Service,DeviceDesc,FriendlyName,DeviceName,LocationInformation,Installed,FirstInstalled,LastConnected,LastRemoved"
+                "KeyName,BatchKeyPath,SerialNumber,BatchValueName,ParentidPrefix,Service,DeviceDesc,FriendlyName,DeviceName,LocationInformation,Installed,FirstInstalled,LastConnected,LastRemoved",
+                "KeyName,BatchKeyPath,SerialNumber,BatchValueName,ParentidPrefix,Service,DeviceDesc,FriendlyName,DeviceName,LocationInformation,Installed,FirstInstalled,LastConnected,LastRemoved,HivePath"
             };
         }
 
@@ -7575,13 +7697,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? FirstInstalled { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastConnected { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastRemoved { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {Manufacturer} {BatchValueName} {Title} {Version} {SerialNumber} {DeviceName} {DiskId} {Installed} {FirstInstalled} {LastConnected} {LastRemoved}";
+            return $"{Timestamp} {BatchKeyPath} {Manufacturer} {BatchValueName} {Title} {Version} {SerialNumber} {DeviceName} {DiskId} {Installed} {FirstInstalled} {LastConnected} {LastRemoved} {HivePath}";
         }
     }
 
@@ -7598,7 +7721,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,Manufacturer,BatchValueName,Title,Version,SerialNumber,DeviceName,DiskId,Installed,FirstInstalled,LastConnected,LastRemoved"
+                "Timestamp,BatchKeyPath,Manufacturer,BatchValueName,Title,Version,SerialNumber,DeviceName,DiskId,Installed,FirstInstalled,LastConnected,LastRemoved",
+                "Timestamp,BatchKeyPath,Manufacturer,BatchValueName,Title,Version,SerialNumber,DeviceName,DiskId,Installed,FirstInstalled,LastConnected,LastRemoved,HivePath"
             };
         }
 
@@ -7631,13 +7755,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string InstallSource { get; set; }
         [CsvColumn(Optional = true)] public string InstallLocation { get; set; }
         [CsvColumn(Optional = true)] public string UninstallString { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {KeyName} {BatchValueName} {DisplayName} {DisplayVersion} {Publisher} {InstallDate} {InstallSource} {InstallLocation} {UninstallString}";
+            return $"{Timestamp} {BatchKeyPath} {KeyName} {BatchValueName} {DisplayName} {DisplayVersion} {Publisher} {InstallDate} {InstallSource} {InstallLocation} {UninstallString} {HivePath}";
         }
     }
 
@@ -7654,7 +7779,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,KeyName,BatchValueName,DisplayName,DisplayVersion,Publisher,InstallDate,InstallSource,InstallLocation,UninstallString"
+                "Timestamp,BatchKeyPath,KeyName,BatchValueName,DisplayName,DisplayVersion,Publisher,InstallDate,InstallSource,InstallLocation,UninstallString",
+                "Timestamp,BatchKeyPath,KeyName,BatchValueName,DisplayName,DisplayVersion,Publisher,InstallDate,InstallSource,InstallLocation,UninstallString,HivePath"
             };
         }
 
@@ -7707,13 +7833,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public bool? ServerTrustAccount { get; set; }
         [CsvColumn(Optional = true)] public bool? PasswordDoesNotExpire { get; set; }
         [CsvColumn(Optional = true)] public bool? AutoLocked { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{ValidUserId} {BatchKeyPath} {BatchValueName} {UserId} {InvalidLoginCount} {TotalLoginCount} {CreatedOn} {LastLoginTime} {LastPasswordChange} {LastIncorrectPassword} {ExpiresOn} {UserName} {FullName} {PasswordHint} {Groups} {Comment} {UserComment} {HomeDirectory} {InternetUserName} {ResetData} {AccountDisabled} {HomeDirectoryRequired} {PasswordNotRequired} {TempDuplicateAccount} {NormalUserAccount} {MnsLogonAccount} {InterdomainTrustAccount} {WorkstationTrustAccount} {ServerTrustAccount} {PasswordDoesNotExpire} {AutoLocked}";
+            return $"{ValidUserId} {BatchKeyPath} {BatchValueName} {UserId} {InvalidLoginCount} {TotalLoginCount} {CreatedOn} {LastLoginTime} {LastPasswordChange} {LastIncorrectPassword} {ExpiresOn} {UserName} {FullName} {PasswordHint} {Groups} {Comment} {UserComment} {HomeDirectory} {InternetUserName} {ResetData} {AccountDisabled} {HomeDirectoryRequired} {PasswordNotRequired} {TempDuplicateAccount} {NormalUserAccount} {MnsLogonAccount} {InterdomainTrustAccount} {WorkstationTrustAccount} {ServerTrustAccount} {PasswordDoesNotExpire} {AutoLocked} {HivePath}";
         }
     }
 
@@ -7730,7 +7857,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "ValidUserId,BatchKeyPath,BatchValueName,UserId,InvalidLoginCount,TotalLoginCount,CreatedOn,LastLoginTime,LastPasswordChange,LastIncorrectPassword,ExpiresOn,UserName,FullName,PasswordHint,Groups,Comment,UserComment,HomeDirectory,InternetUserName,ResetData,AccountDisabled,HomeDirectoryRequired,PasswordNotRequired,TempDuplicateAccount,NormalUserAccount,MnsLogonAccount,InterdomainTrustAccount,WorkstationTrustAccount,ServerTrustAccount,PasswordDoesNotExpire,AutoLocked"
+                "ValidUserId,BatchKeyPath,BatchValueName,UserId,InvalidLoginCount,TotalLoginCount,CreatedOn,LastLoginTime,LastPasswordChange,LastIncorrectPassword,ExpiresOn,UserName,FullName,PasswordHint,Groups,Comment,UserComment,HomeDirectory,InternetUserName,ResetData,AccountDisabled,HomeDirectoryRequired,PasswordNotRequired,TempDuplicateAccount,NormalUserAccount,MnsLogonAccount,InterdomainTrustAccount,WorkstationTrustAccount,ServerTrustAccount,PasswordDoesNotExpire,AutoLocked",
+                "ValidUserId,BatchKeyPath,BatchValueName,UserId,InvalidLoginCount,TotalLoginCount,CreatedOn,LastLoginTime,LastPasswordChange,LastIncorrectPassword,ExpiresOn,UserName,FullName,PasswordHint,Groups,Comment,UserComment,HomeDirectory,InternetUserName,ResetData,AccountDisabled,HomeDirectoryRequired,PasswordNotRequired,TempDuplicateAccount,NormalUserAccount,MnsLogonAccount,InterdomainTrustAccount,WorkstationTrustAccount,ServerTrustAccount,PasswordDoesNotExpire,AutoLocked,HivePath"
             };
         }
 
@@ -7759,13 +7887,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public long? FocusCount { get; set; }
         [CsvColumn(Optional = true)] public string FocusTime { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastExecuted { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{BatchKeyPath} {BatchValueName} {ProgramName} {RunCounter} {FocusCount} {FocusTime} {LastExecuted}";
+            return $"{BatchKeyPath} {BatchValueName} {ProgramName} {RunCounter} {FocusCount} {FocusTime} {LastExecuted} {HivePath}";
         }
     }
 
@@ -7782,7 +7911,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "BatchKeyPath,BatchValueName,ProgramName,RunCounter,FocusCount,FocusTime,LastExecuted"
+                "BatchKeyPath,BatchValueName,ProgramName,RunCounter,FocusCount,FocusTime,LastExecuted",
+                "BatchKeyPath,BatchValueName,ProgramName,RunCounter,FocusCount,FocusTime,LastExecuted,HivePath"
             };
         }
 
@@ -7810,13 +7940,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public string VolumeLabel { get; set; }
         [CsvColumn(Optional = true)] public string DriveType { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {DriveName} {BatchValueName} {VolumeLabel} {DriveType}";
+            return $"{Timestamp} {BatchKeyPath} {DriveName} {BatchValueName} {VolumeLabel} {DriveType} {HivePath}";
         }
     }
 
@@ -7833,7 +7964,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,DriveName,BatchValueName,VolumeLabel,DriveType"
+                "Timestamp,BatchKeyPath,DriveName,BatchValueName,VolumeLabel,DriveType",
+                "Timestamp,BatchKeyPath,DriveName,BatchValueName,VolumeLabel,DriveType,HivePath"
             };
         }
 
@@ -7861,13 +7993,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? InstallTime { get; set; }
         [CsvColumn(Optional = true)] public string PackageRootFolder { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{KeyName} {BatchKeyPath} {DisplayName} {BatchValueName} {InstallTime} {PackageRootFolder}";
+            return $"{KeyName} {BatchKeyPath} {DisplayName} {BatchValueName} {InstallTime} {PackageRootFolder} {HivePath}";
         }
     }
 
@@ -7884,7 +8017,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "KeyName,BatchKeyPath,DisplayName,BatchValueName,InstallTime,PackageRootFolder"
+                "KeyName,BatchKeyPath,DisplayName,BatchValueName,InstallTime,PackageRootFolder",
+                "KeyName,BatchKeyPath,DisplayName,BatchValueName,InstallTime,PackageRootFolder,HivePath"
             };
         }
 
@@ -7913,13 +8047,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string SerialNumber { get; set; }
         [CsvColumn(Optional = true)] public string Guid { get; set; }
         [CsvColumn(Optional = true)] public string FriendlyName { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{Timestamp} {BatchKeyPath} {Device} {BatchValueName} {SerialNumber} {Guid} {FriendlyName}";
+            return $"{Timestamp} {BatchKeyPath} {Device} {BatchValueName} {SerialNumber} {Guid} {FriendlyName} {HivePath}";
         }
     }
 
@@ -7936,7 +8071,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "Timestamp,BatchKeyPath,Device,BatchValueName,SerialNumber,Guid,FriendlyName"
+                "Timestamp,BatchKeyPath,Device,BatchValueName,SerialNumber,Guid,FriendlyName",
+                "Timestamp,BatchKeyPath,Device,BatchValueName,SerialNumber,Guid,FriendlyName,HivePath"
             };
         }
 
@@ -7964,13 +8100,14 @@ namespace TLEFileEZTools
         [CsvColumn(Optional = true)] public string BatchValueName { get; set; }
         [CsvColumn(Optional = true)] public string KeyName { get; set; }
         [CsvColumn(Optional = true), CsvConverter(typeof(LenientDateTimeConverter))] public DateTime? LastWriteTimestamp { get; set; }
+        [CsvColumn(Optional = true)] public string HivePath { get; set; }
 
         [CsvIgnore] public int Line { get; set; }
         [CsvIgnore] public bool Tag { get; set; }
 
         public override string ToString()
         {
-            return $"{SearchTerm} {BatchKeyPath} {MruPosition} {BatchValueName} {KeyName} {LastWriteTimestamp}";
+            return $"{SearchTerm} {BatchKeyPath} {MruPosition} {BatchValueName} {KeyName} {LastWriteTimestamp} {HivePath}";
         }
     }
 
@@ -7987,7 +8124,8 @@ namespace TLEFileEZTools
 
             ExpectedHeaders = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
-                "SearchTerm,BatchKeyPath,MruPosition,BatchValueName,KeyName,LastWriteTimestamp"
+                "SearchTerm,BatchKeyPath,MruPosition,BatchValueName,KeyName,LastWriteTimestamp",
+                "SearchTerm,BatchKeyPath,MruPosition,BatchValueName,KeyName,LastWriteTimestamp,HivePath"
             };
         }
 
